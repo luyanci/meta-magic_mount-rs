@@ -130,9 +130,9 @@ jobs:
           if-no-files-found: error
       - name: Upload to telegram
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-        uses: Tools-cx-app/telegram-upload-bot@master
+        uses: luyanci/telegram-upload-bot@refactor
         with:
           bot-token: ${{ secrets.BOT_TOKEN }}
           chat-id: ${{ secrets.CHAT_ID }}
           tags: metamodule
-          artifact-names: magic_mount_rs-*
+          path: output/*.zip
